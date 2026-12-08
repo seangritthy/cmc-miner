@@ -22,9 +22,9 @@ primo-arm-miner -a verus \
   -u YOUR_CMC_ADDRESS.phone -p x
 ```
 
-Create a CMC address (24-word, self-custody) at
-<https://cmc.vdomov.com/wallet/create>. The mnemonic and WIF never leave your
-device.
+Create a CMC address (24-word, self-custody): register at
+<https://cmc.vdomov.com/register>, then open **Wallet** and follow the 24-word
+setup. The mnemonic and WIF never leave your device.
 
 ### Linux ARM64 (Raspberry Pi 4/5, Ubuntu, Debian, proot)
 
