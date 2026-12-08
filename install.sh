@@ -74,14 +74,19 @@ else
 fi
 
 mkdir -p "$DATADIR" "$BINDIR"
-tar -xzf "$tmp/$ASSET" -C "$DATADIR" --strip-components=1 2>/dev/null || \
-  tar -xzf "$tmp/$ASSET" -C "$DATADIR"
+mkdir -p "$tmp/extract"
+tar -xzf "$tmp/$ASSET" -C "$tmp/extract"
 
-bin="$(find "$DATADIR" -type f -name 'primo-arm-miner' | head -n 1)"
+bin="$(find "$tmp/extract" -type f -name 'primo-arm-miner' | head -n 1)"
 if [ -z "$bin" ]; then
   echo "Error: primo-arm-miner not found in $ASSET." >&2
   exit 1
 fi
+# Some archives have a top-level directory, others keep the binary at the
+# root. Install the directory that actually contains the binary.
+root="$(dirname "$bin")"
+cp -a "$root/." "$DATADIR/"
+bin="$DATADIR/primo-arm-miner"
 chmod +x "$bin"
 
 wrapper="$BINDIR/primo-arm-miner"
