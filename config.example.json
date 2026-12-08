@@ -1,0 +1,6 @@
+{
+  "algo": "verus",
+  "url": "stratum+tcp://pool.vdomov.com:3333",
+  "user": "YOUR_CMC_ADDRESS.phone",
+  "pass": "x"
+}
