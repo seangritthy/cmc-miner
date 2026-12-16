@@ -2,18 +2,18 @@
 # CMC ARM miner installer (Primo ARM Miner v1.1.1)
 #
 # Android/Termux:
-#   curl -fsSL https://cmc.vdomov.com/static/miner/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/seangritthy/cmc-miner/main/install.sh | sh
 #
 # Debian/Ubuntu ARM64 (including proot):
-#   curl -fsSL https://cmc.vdomov.com/static/miner/install.sh -o install.sh
+#   curl -fsSL https://raw.githubusercontent.com/seangritthy/cmc-miner/main/install.sh -o install.sh
 #   sh install.sh
 #
-# To use this repo on GitHub instead of the website mirror:
+# To use a fork or mirror:
 #   CMC_MINER_BASE_URL=https://raw.githubusercontent.com/<you>/cmc-miner/main/bin \
 #     sh install.sh
 set -eu
 
-BASE="${CMC_MINER_BASE_URL:-https://cmc.vdomov.com/static/miner}"
+BASE="${CMC_MINER_BASE_URL:-https://raw.githubusercontent.com/seangritthy/cmc-miner/main/bin}"
 ASSET=""
 DATADIR=""
 BINDIR="${CMC_MINER_BIN_DIR:-}"
@@ -90,11 +90,19 @@ bin="$DATADIR/primo-arm-miner"
 chmod +x "$bin"
 
 wrapper="$BINDIR/primo-arm-miner"
-cat > "$wrapper" <<EOF
+if [ "$is_termux" = "1" ]; then
+  cat > "$wrapper" <<EOF
 #!/bin/sh
-export LD_LIBRARY_PATH="$DATADIR:\${LD_LIBRARY_PATH:-}"
+export LD_LIBRARY_PATH="$DATADIR:${PREFIX}/lib\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}"
 exec "$bin" "\$@"
 EOF
+else
+  cat > "$wrapper" <<EOF
+#!/bin/sh
+export LD_LIBRARY_PATH="$DATADIR\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}"
+exec "$bin" "\$@"
+EOF
+fi
 chmod +x "$wrapper"
 
 echo

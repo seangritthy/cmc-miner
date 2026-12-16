@@ -11,7 +11,7 @@ solo mining needs a full node (see below).
 ### Android / Termux
 
 ```sh
-curl -fsSL https://cmc.vdomov.com/static/miner/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/seangritthy/cmc-miner/main/install.sh | sh
 ```
 
 Then start mining with **your own** CMC `R...` address:
@@ -29,7 +29,7 @@ setup. The mnemonic and WIF never leave your device.
 ### Linux ARM64 (Raspberry Pi 4/5, Ubuntu, Debian, proot)
 
 ```sh
-curl -fsSL https://cmc.vdomov.com/static/miner/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/seangritthy/cmc-miner/main/install.sh -o install.sh
 sh install.sh
 ```
 
@@ -38,20 +38,24 @@ sh install.sh
 Prebuilt app (no Termux needed):
 
 ```sh
-curl -fsSLO https://cmc.vdomov.com/static/miner/primo-arm-miner-1.1.1.apk
+curl -fsSLO https://raw.githubusercontent.com/seangritthy/cmc-miner/main/bin/primo-arm-miner-1.1.1.apk
 ```
 
-Or download it from the website: <https://cmc.vdomov.com/miner>
+Or download it from this repository: <https://github.com/seangritthy/cmc-miner/blob/main/bin/primo-arm-miner-1.1.1.apk>
 
-## Use this repo as the download source
+## Download source
+
+By default `install.sh` downloads the prebuilt binaries from this GitHub
+repository (`raw.githubusercontent.com/seangritthy/cmc-miner/main/bin`).
+The base URL is overridable for forks or mirrors:
 
 ```sh
 CMC_MINER_BASE_URL=https://raw.githubusercontent.com/<you>/cmc-miner/main/bin \
   sh install.sh
 ```
 
-In `install.sh` the base URL is overridable, and the installer verifies the
-SHA-256 of every download against `bin/SHA256SUMS` before extracting.
+The installer verifies the SHA-256 of every download against
+`bin/SHA256SUMS` before extracting.
 
 ## What the installer does
 
