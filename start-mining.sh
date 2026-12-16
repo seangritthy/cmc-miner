@@ -18,6 +18,6 @@ case "$ADDRESS" in
 esac
 
 exec primo-arm-miner -a verus \
-  -o stratum+tcp://pool.vdomov.com:3333 \
+  -o stratum+tcp://pool.cmoneycoin.com:3333 \
   -u "${ADDRESS}.${WORKER}" \
   -p x

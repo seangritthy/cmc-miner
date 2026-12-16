@@ -107,11 +107,11 @@ chmod +x "$wrapper"
 
 echo
 echo "Installed: $wrapper"
-echo "Pool:      stratum+tcp://pool.vdomov.com:3333"
+echo "Pool:      stratum+tcp://pool.cmoneycoin.com:3333"
 echo "Algorithm: verus (VerusHash 2.2)"
 echo
 echo "Start mining (replace the address with your CMC R... address):"
-echo "  primo-arm-miner -a verus -o stratum+tcp://pool.vdomov.com:3333 \\"
+echo "  primo-arm-miner -a verus -o stratum+tcp://pool.cmoneycoin.com:3333 \\"
 echo "    -u YOUR_CMC_ADDRESS.phone -p x"
 echo
 if [ "$is_termux" != "1" ]; then
